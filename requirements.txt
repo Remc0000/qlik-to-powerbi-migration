@@ -1,0 +1,5 @@
+# Core toolkit has no third-party runtime dependencies (standard library only).
+# The upstream converter (cloned separately) has its own requirements; install
+# those in its own environment when running migrate_binary.py:
+#   git clone https://github.com/cyphou/Qlik-To-PowerBI
+#   pip install -r Qlik-To-PowerBI/requirements.txt

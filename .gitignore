@@ -1,0 +1,32 @@
+# --- Data & customer artifacts (NEVER commit) ---
+*.qvf
+*.qvd
+*.pbix
+*.pbip
+*.csv
+*.tsv
+*.xlsx
+*.zip
+# generated Power BI project folders
+*.SemanticModel/
+*.Report/
+*.SemanticModel.backup/
+output/
+qsda/
+**/model_config.json
+**/report_rewire.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

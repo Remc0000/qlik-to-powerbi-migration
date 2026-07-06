@@ -1,0 +1,55 @@
+{
+  "_comment": "Neutral EXAMPLE config for a star-schema Power BI model sourced from SQL. Copy to model_config.json and replace every value with your own. No real server/customer values belong in source control - the server/database are emitted as PBI parameters and set in Desktop.",
+
+  "definition_dir": "<path-to>/YourProject.SemanticModel/definition",
+
+  "parameters": {
+    "SqlServer": "your-server.database.windows.net",
+    "SqlDatabase": "your-database"
+  },
+  "schema": "dbo",
+
+  "fact": {
+    "name": "FactSales",
+    "source_table": "FactSales",
+    "keys": ["DateKey", "ProductKey", "CustomerKey"],
+    "values": ["Quantity", "Amount"]
+  },
+
+  "dimensions": [
+    {
+      "name": "DimDate",
+      "source_table": "DimDate",
+      "key": "DateKey",
+      "key_type": "dateTime",
+      "columns": [
+        {"name": "Year", "type": "int64"},
+        {"name": "Month", "type": "int64"},
+        {"name": "MonthYear", "type": "string"}
+      ]
+    },
+    {
+      "name": "DimProduct",
+      "source_table": "DimProduct",
+      "key": "ProductKey",
+      "columns": [
+        {"name": "Product Name", "type": "string"},
+        {"name": "Category", "type": "string"}
+      ]
+    },
+    {
+      "name": "DimCustomer",
+      "source_table": "DimCustomer",
+      "key": "CustomerKey",
+      "columns": [
+        {"name": "Customer Name", "type": "string"},
+        {"name": "Region", "type": "string"}
+      ]
+    }
+  ],
+
+  "measures": [
+    {"name": "Total Amount", "dax": "SUM(FactSales[Amount])", "format": "#,0.00", "folder": "Measures"},
+    {"name": "Total Quantity", "dax": "SUM(FactSales[Quantity])", "format": "#,0", "folder": "Measures"}
+  ]
+}

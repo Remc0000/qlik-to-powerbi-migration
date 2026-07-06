@@ -1,0 +1,27 @@
+{
+  "_comment": "Neutral EXAMPLE config for pbip_report_rewire.py. Copy to report_rewire.json and replace with your own table/column/page names. No customer values in source control.",
+
+  "report_definition": "<path-to>/YourProject.Report/definition",
+
+  "measure_entity_remap": {
+    "Table6": "FactSales",
+    "Table": "FactSales"
+  },
+
+  "column_to_table": {
+    "Product Name": "DimProduct",
+    "Category": "DimProduct",
+    "Customer Name": "DimCustomer",
+    "Region": "DimCustomer"
+  },
+
+  "page_display_names": {
+    "ReportSection": "Overview",
+    "ReportSection2": "Detail"
+  },
+
+  "empty_slicer_default": {
+    "table": "DimCustomer",
+    "column": "Region"
+  }
+}
